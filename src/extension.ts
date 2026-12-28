@@ -12,11 +12,15 @@ export function activate(context: vscode.ExtensionContext) {
 
       const document = editor.document;
       const selection = editor.selection;
-			let url = document.getText(selection);
+      const input = selection.isEmpty
+        ? await vscode.window.showInputBox({ prompt: "Enter a URL to expand" })
+        : document.getText(selection);
+      if (!input || !input.trim()) {
+        return;
+      }
 
-			if (!url.startsWith("http")) {
-				url = "https://" + url;
-			}
+      const value = input.trim();
+      const url = /^https?:\/\//i.test(value) ? value : "https://" + value;
 
       await vscode.window.withProgress(
         { location: vscode.ProgressLocation.Notification, title: "Fetching title ..." },
