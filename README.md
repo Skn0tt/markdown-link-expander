@@ -27,9 +27,9 @@ Easily create pretty link lists from your URLs.
 ## Getting Started
 
 1. Install the extension
-2. Paste a URL and highlight it
+2. Select a URL, or place the cursor where you want to insert a link
 3. `CMD+ALT+P`; "Expand URL to Markdown"
-4. Profit
+4. If nothing was selected, enter the URL when prompted.
 
 ## TODO
 
